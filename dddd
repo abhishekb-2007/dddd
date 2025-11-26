@@ -1,0 +1,12 @@
+from flask import Flask, request, escape
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    user_input = request.args.get("q", "")
+    safe_text = escape(user_input)  # Encode HTML to prevent XSS
+    return f"User said: {safe_text}"
+
+if __name__ == "__main__":
+    app.run(debug=True)
